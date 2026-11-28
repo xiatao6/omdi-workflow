@@ -1,0 +1,16 @@
+{
+  "_description": "Built-in defaults of fusion_mat_soap_xtalcomp7.py (the values quoted in the submitted manuscript). NOT the configuration of the production run; see production_run.json.",
+  "threshold": 0.9999,
+  "norm_gap_tol": 0.15,
+  "energy_per_atom_tol": 0.1,
+  "energy_exempt_category_labels": "dwd_crystal,dwd_mof_lm,dwd_condensed_state",
+  "fuzzy_soap_allow_category_labels": "dwd_physical_surface,dwd_crystal,dwd_condensed_state,dwd_mp_material",
+  "xtal_skip_exact_fp": true,
+  "xtal_backend": "pymatgen",
+  "cluster_mode": false,
+  "cart_tol": 0.05,
+  "angle_tol": 5.0,
+  "xtal_star_threshold": 30,
+  "pairwise_refine": true,
+  "pairwise_refine_max_n": 48
+}

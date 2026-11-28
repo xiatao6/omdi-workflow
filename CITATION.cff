@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and this software release."
+title: "OMDI SOAP + structure fusion workflow: SOAP screening and structural verification for materials records"
+version: 1.0.0
+date-released: "[YYYY-MM-DD]"
+license: MIT
+repository-code: "[GITHUB_URL]"
+doi: "[SOFTWARE_DOI]"
+authors:
+  - family-names: Zhang
+    given-names: Baicheng
+    affiliation: &aff "State Key Laboratory of Precision and Intelligent Chemistry, University of Science and Technology of China"
+  - family-names: Xia
+    given-names: Tao
+    affiliation: *aff
+  - family-names: Fan
+    given-names: Yi
+    affiliation: *aff
+  - family-names: Wang
+    given-names: Song
+    affiliation: *aff
+    email: wsong09@ustc.edu.cn
+keywords: [materials data, entity resolution, SOAP, structure matching, data provenance]
+preferred-citation:
+  type: article
+  title: "Object-Centred Materials Data Integration in the Precision Chemistry Data Platform"
+  journal: "Data Express in Materials"
+  authors:
+    - family-names: Zhang
+      given-names: Baicheng
+    - family-names: Xia
+      given-names: Tao
+    - family-names: Fan
+      given-names: Yi
+    - family-names: Wang
+      given-names: Song
+  year: 2026
+  doi: "[ARTICLE_DOI]"

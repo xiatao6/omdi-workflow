@@ -1,0 +1,149 @@
+# OMDI SOAP + structure fusion workflow
+
+A minimal, runnable workflow for **structure-based entity linkage of materials records**, the entity-resolution component of OMDI (Object-Centred Materials Data Integration). It has two layers:
+
+1. **SOAP fingerprint screening** proposes candidate groups.
+2. **Crystal-structure verification** decides which candidates are fused.
+
+This repository is the Code/Workflow Availability component of the Method Article *Object-Centred Materials Data Integration in the Precision Chemistry Data Platform* (Data Express in Materials). The representative dataset is archived on Zenodo: DOI `[DATA_DOI]`.
+
+> **Relation to the production pipeline.** `src/soap_xtal_fusion.py` is a line-by-line port of the decision functions of the production script `fusion_mat_soap_xtalcomp7.py` and its structure layer `XtalComp3.py`. Only infrastructure was removed: database access, the per-formula scan and checkpoints, batched writing, thread pools, connection keep-alive and throttling. None of these affect a fusion decision. The fusion id is computed exactly as in production, so outputs can be compared record by record with the production ids stored in the dataset (`v7_fusion_id`).
+
+## 1. Install
+
+Tested with Python 3.13.7, numpy 2.3.2, scipy 1.16.2, pymatgen 2025.10.7, ase 3.26.0 and dscribe 2.1.2.
+
+```bash
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+`ase` and `dscribe` are needed only to recompute SOAP fingerprints (`src/soap_fingerprint.py`).
+
+## 2. Quick start (about 30 s)
+
+```bash
+python src/soap_xtal_fusion.py --config configs/production_run.json \
+       --input examples/synthetic_example.jsonl --output my_output.json
+python tests/test_demo.py              # compares my_output.json with expected_outputs/
+```
+
+The synthetic example has 42 records and exercises every decision path:
+
+| records | path | result |
+|---|---|---|
+| `al_fcc_a`, `al_fcc_b` | tolerance path, SOAP pass, same structure (b given in the platform `crystal_structure` format) | `complete_link_verified` |
+| `al_bcc` | SOAP pass, different structure | not fused |
+| `al_fcc_hiE` | same structure, energy differs by 0.5 eV/atom | not fused (energy gate) |
+| `mgo_a`, `mgo_b` | exact path, identical fingerprints | `exact_fingerprint_shortcut` |
+| `mgo_16` | identical fingerprint, different atom count | not fused (different exact bucket) |
+| `cs_nostruct_a/b` | SOAP pass, no structures, fingerprints not identical | not fused |
+| `bad_fp`, `no_energy` | zero-norm fingerprint; missing energy in a non-exempt category | ineligible |
+| `au_00`…`au_30` | 31-member SOAP cluster (> 30) with two bcc outliers | `star_then_pairwise_refined` (29 members) |
+
+## 3. Reproduce the production decisions on the Zenodo dataset
+
+```bash
+python tests/check_against_dataset.py path/to/dataset/scenarios
+```
+
+For each scenario the script runs the workflow with `configs/production_run.json` and counts the records whose computed `fusion_id` equals `v7_fusion_id`. The results for dataset v1.0.0 are in the dataset's `MANIFEST.json → v7_consistency`. 470 of the 482 released S-scenario rows agree. The 12 that differ are Ru records in S2 (see section 7).
+
+## 4. Workflow
+
+```
+crystal structure ─► src/soap_fingerprint.py (DScribe SOAP, 105-d) ─► fingerprint + norm
+                                         │
+JSONL records ─► eligibility: fingerprint + reduce_formula; non-exempt categories also energy + natoms
+                                         │
+path:   tolerance = single-metal formula OR (dimension = 3 AND category in allow list)
+        exact     = everything else
+bucket: tolerance → reduce_formula      exact → reduce_formula + natoms + fingerprint
+                                         │
+Layer 1, SOAP screening: greedy complete-link inside each bucket (seed = smallest unused id)
+   pair condition = same reduce_formula (+ natoms unless both tolerance)
+                  AND energy gate (skipped if either record is energy-exempt; else |ΔE/atom| < 0.1 eV)
+                  AND fingerprint test (tolerance: gap ≤ τg AND cos ≥ τc ; exact: identical)
+                                         │
+Layer 2, structure confirmation (pymatgen StructureMatcher) per SOAP cluster:
+   all fingerprints identical        → exact_fingerprint_shortcut (no structure comparison)
+   < 2 parsable structures           → kept only if all fingerprints identical (fallback), else dropped
+   size ≤ 30                         → greedy complete-link on structure matches
+   size > 30                         → star check vs smallest id; greedy pairwise tightening if ≤ 48 pass
+   members without structure         → attached only if their fingerprint equals the group seed's
+                                         │
+fused groups: fusion_id = sha256(sorted "category-uid" list), member_count, evidence label
+```
+
+See `docs/algorithm.md` for the exact definitions, and `docs/input_schema.md` / `docs/output_schema.md` for the formats.
+
+## 5. Parameters
+
+### SOAP descriptor (`src/soap_fingerprint.py`)
+
+| parameter | value |
+|---|---|
+| species | fixed baseline Z = 1–103 (H–Lr) |
+| r_cut | 6.0 Å |
+| n_max / l_max | 6 / 4 |
+| sigma | 0.5 Å |
+| rbf | `gto` |
+| periodic | true |
+| average | `inner` (one vector per structure) |
+| compression | `mu2` → dimension 21 × 5 = 105, independent of the number of species |
+| weighting | none |
+| precision | float64 |
+
+The stored norm is the L2 norm of the raw vector. Structures without a valid lattice are centred in 10 Å of vacuum.
+
+### Screening and verification
+
+| key (command-line option) | `production_run.json` (**used for the reported results**) | `script_defaults.json` (built-in defaults of the script) | meaning |
+|---|---|---|---|
+| threshold (`--threshold`) | **0.99999** | 0.9999 | SOAP cosine threshold τc |
+| norm_gap_tol (`--norm-gap-tol`) | **0.015** | 0.15 | relative norm-gap threshold τg |
+| energy_per_atom_tol | 0.1 eV/atom | 0.1 eV/atom | energy gate δE |
+| energy_exempt_category_labels | crystal, MOF, condensed state | same | categories without an energy comparison |
+| fuzzy_soap_allow_category_labels | surface, crystal, condensed state, MP material | same | categories eligible for the tolerance path (dimension = 3) |
+| xtal_backend | pymatgen | pymatgen | structure comparison backend |
+| cluster_mode | **true** | false | when true: cart_tol = 0.01, no primitive-cell reduction, no volume scaling |
+| cart_tol / angle_tol | (0.01 via cluster_mode) / 5° | 0.05 / 5° | StructureMatcher `ltol = stol = cart_tol`, `angle_tol = max(angle_tol, 1°)` |
+| xtal_skip_exact_fp | true | true | accept identical-fingerprint clusters without structure comparison |
+| xtal_star_threshold | 30 | 30 | above this cluster size, use the star path |
+| pairwise_refine / pairwise_refine_max_n | true / 48 | true / 48 | greedy pairwise tightening after the star step |
+
+Options on the command line override values from the config file. The production command line was:
+
+```
+fusion_mat_soap_xtalcomp7.py ... --energy-per-atom-tol 0.1 --threshold 0.99999 --norm-gap-tol 0.015 --cluster-mode ...
+```
+
+All other decision parameters were left at the script defaults.
+
+### Option added for this release
+
+`--strict-fingerprint` (default on) rejects non-finite, zero-norm or mixed-length fingerprints, as described in the article. The production script did not check these conditions, but none of the released records is affected.
+
+## 6. Evidence labels
+
+| label | meaning |
+|---|---|
+| `exact_fingerprint_shortcut` | all fingerprints identical; accepted without structure comparison |
+| `complete_link_verified` | every pair of members with a structure matched |
+| `star_then_pairwise_refined` | star check, then greedy tightening so that every pair matched |
+| `star_only` | star check only (star set larger than `pairwise_refine_max_n`); non-reference pairs not verified |
+| `fingerprint_fallback_no_structure` | fewer than two parsable structures, but all fingerprints identical |
+| `fingerprint_fallback_no_structure_match` | no structural group formed, but all fingerprints identical |
+
+`members_without_structure` lists members that were attached because their fingerprint equals the group seed's, not by structure comparison.
+
+## 7. Limitations
+
+See `docs/limitations.md`. In particular, greedy complete-link results depend on the whole bucket. A subset of a bucket can therefore give different groups from the full run. This is the most likely cause of the only disagreement in the dataset: 12 Ru records in S2.
+
+## 8. Licence, citation and acknowledgement
+
+- Code is released under the MIT licence (see `LICENSE`). Copyright: State Key Laboratory of Precision and Intelligent Chemistry, USTC.
+- Dependencies keep their own licences.
+- Please cite the article and this software (`CITATION.cff`).
+- The AI-driven experiments, simulations and model training were performed on the robotic AI-Scientist platform of the Chinese Academy of Sciences.

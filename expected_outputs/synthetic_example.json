@@ -1,0 +1,2686 @@
+{
+  "version": "1.0.0",
+  "config": {
+    "config": "production_run.json",
+    "input": "synthetic_example.jsonl",
+    "output": "synthetic_example.json",
+    "threshold": 0.99999,
+    "norm_gap_tol": 0.015,
+    "energy_per_atom_tol": 0.1,
+    "energy_exempt_category_labels": "dwd_crystal,dwd_mof_lm,dwd_condensed_state",
+    "fuzzy_soap_allow_category_labels": "dwd_physical_surface,dwd_crystal,dwd_condensed_state,dwd_mp_material",
+    "no_xtalcomp": false,
+    "xtal_skip_exact_fp": true,
+    "xtal_backend": "pymatgen",
+    "cart_tol": 0.05,
+    "angle_tol": 5.0,
+    "cluster_mode": true,
+    "no_reduce_primitive": false,
+    "no_scale": false,
+    "xtal_star_threshold": 30,
+    "pairwise_refine": true,
+    "pairwise_refine_max_n": 48,
+    "strict_fingerprint": true
+  },
+  "effective_structure_matcher": {
+    "ltol": 0.01,
+    "stol": 0.01,
+    "angle_tol": 5.0,
+    "primitive_cell": false,
+    "scale": false
+  },
+  "input_records": 42,
+  "eligible_records": 40,
+  "ineligible_records": [
+    {
+      "sample_id": "bad_fp",
+      "reason": "zero-norm fingerprint"
+    },
+    {
+      "sample_id": "no_energy",
+      "reason": "missing energy (category not energy-exempt)"
+    }
+  ],
+  "soap_clusters": [
+    {
+      "soap_fusion_id": "e7c69c2ee8b51faf8e928fc9c871d1a2ee2238b84f1afb9cb8760e260a33b67b",
+      "members": [
+        "al_bcc",
+        "al_fcc_a",
+        "al_fcc_b"
+      ]
+    },
+    {
+      "soap_fusion_id": "ca639dc185354970778a0939dda040d18637b0433bebe63912480f5c8059c210",
+      "members": [
+        "mgo_a",
+        "mgo_b"
+      ]
+    },
+    {
+      "soap_fusion_id": "d1ab5f40241ce2ad7d2a87366eb3faabbc94ece31c72afba3a0bb05db55c6ee6",
+      "members": [
+        "cs_nostruct_a",
+        "cs_nostruct_b"
+      ]
+    },
+    {
+      "soap_fusion_id": "836cd46768c0ec2f387eda5b963b95203a2a601a59d21e9063578f925818a9ff",
+      "members": [
+        "au_00",
+        "au_01",
+        "au_02",
+        "au_03",
+        "au_04",
+        "au_05",
+        "au_06",
+        "au_07",
+        "au_08",
+        "au_09",
+        "au_10",
+        "au_11",
+        "au_12",
+        "au_13",
+        "au_14",
+        "au_15",
+        "au_16",
+        "au_17",
+        "au_18",
+        "au_19",
+        "au_20",
+        "au_21",
+        "au_22",
+        "au_23",
+        "au_24",
+        "au_25",
+        "au_26",
+        "au_27",
+        "au_28",
+        "au_29",
+        "au_30"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "fusion_id": "addfa13ad32b19d847144e5066ff6ef583b2dd3682a1d25628949bf247289ea3",
+      "soap_fusion_id": "e7c69c2ee8b51faf8e928fc9c871d1a2ee2238b84f1afb9cb8760e260a33b67b",
+      "member_count": 2,
+      "members": [
+        "al_fcc_a",
+        "al_fcc_b"
+      ],
+      "info": "dwd_physical_surface-al_fcc_a,dwd_physical_surface-al_fcc_b",
+      "evidence": "complete_link_verified",
+      "members_without_structure": []
+    },
+    {
+      "fusion_id": "ca639dc185354970778a0939dda040d18637b0433bebe63912480f5c8059c210",
+      "soap_fusion_id": "ca639dc185354970778a0939dda040d18637b0433bebe63912480f5c8059c210",
+      "member_count": 2,
+      "members": [
+        "mgo_a",
+        "mgo_b"
+      ],
+      "info": "dwd_catalytic-mgo_a,dwd_catalytic-mgo_b",
+      "evidence": "exact_fingerprint_shortcut",
+      "members_without_structure": []
+    },
+    {
+      "fusion_id": "f5e43b0f194d4f72cd345c8f909da6e629b36a94d84047ea642d39e6ef813da1",
+      "soap_fusion_id": "836cd46768c0ec2f387eda5b963b95203a2a601a59d21e9063578f925818a9ff",
+      "member_count": 29,
+      "members": [
+        "au_00",
+        "au_01",
+        "au_02",
+        "au_03",
+        "au_04",
+        "au_05",
+        "au_06",
+        "au_08",
+        "au_09",
+        "au_10",
+        "au_11",
+        "au_12",
+        "au_13",
+        "au_14",
+        "au_15",
+        "au_16",
+        "au_17",
+        "au_18",
+        "au_20",
+        "au_21",
+        "au_22",
+        "au_23",
+        "au_24",
+        "au_25",
+        "au_26",
+        "au_27",
+        "au_28",
+        "au_29",
+        "au_30"
+      ],
+      "info": "dwd_crystal-au_00,dwd_crystal-au_01,dwd_crystal-au_02,dwd_crystal-au_03,dwd_crystal-au_04,dwd_crystal-au_05,dwd_crystal-au_06,dwd_crystal-au_08,dwd_crystal-au_09,dwd_crystal-au_10,dwd_crystal-au_11,dwd_crystal-au_12,dwd_crystal-au_13,dwd_crystal-au_14,dwd_crystal-au_15,dwd_crystal-au_16,dwd_crystal-au_17,dwd_crystal-au_18,dwd_crystal-au_20,dwd_crystal-au_21,dwd_crystal-au_22,dwd_crystal-au_23,dwd_crystal-au_24,dwd_crystal-au_25,dwd_crystal-au_26,dwd_crystal-au_27,dwd_crystal-au_28,dwd_crystal-au_29,dwd_crystal-au_30",
+      "evidence": "star_then_pairwise_refined",
+      "members_without_structure": []
+    }
+  ],
+  "unfused_records": [
+    "al_bcc",
+    "al_fcc_hiE",
+    "au_07",
+    "au_19",
+    "cs_nostruct_a",
+    "cs_nostruct_b",
+    "mgo_16"
+  ],
+  "structure_status": {
+    "al_bcc": "ok",
+    "al_fcc_a": "ok",
+    "al_fcc_b": "ok",
+    "au_00": "ok",
+    "au_01": "ok",
+    "au_02": "ok",
+    "au_03": "ok",
+    "au_04": "ok",
+    "au_05": "ok",
+    "au_06": "ok",
+    "au_07": "ok",
+    "au_08": "ok",
+    "au_09": "ok",
+    "au_10": "ok",
+    "au_11": "ok",
+    "au_12": "ok",
+    "au_13": "ok",
+    "au_14": "ok",
+    "au_15": "ok",
+    "au_16": "ok",
+    "au_17": "ok",
+    "au_18": "ok",
+    "au_19": "ok",
+    "au_20": "ok",
+    "au_21": "ok",
+    "au_22": "ok",
+    "au_23": "ok",
+    "au_24": "ok",
+    "au_25": "ok",
+    "au_26": "ok",
+    "au_27": "ok",
+    "au_28": "ok",
+    "au_29": "ok",
+    "au_30": "ok",
+    "cs_nostruct_a": "missing",
+    "cs_nostruct_b": "missing"
+  },
+  "structure_compare_calls": 411,
+  "structure_comparisons": [
+    {
+      "a": "al_bcc",
+      "b": "al_fcc_a",
+      "match": false,
+      "error": null
+    },
+    {
+      "a": "al_bcc",
+      "b": "al_fcc_b",
+      "match": false,
+      "error": null
+    },
+    {
+      "a": "al_fcc_a",
+      "b": "al_fcc_b",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_01",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_02",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_03",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_04",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_05",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_06",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_07",
+      "match": false,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_08",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_19",
+      "match": false,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_00",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_02",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_03",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_03",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_04",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_04",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_04",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_05",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_05",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_05",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_05",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_06",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_06",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_06",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_06",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_06",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_08",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_08",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_08",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_08",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_08",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_08",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_09",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_10",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_11",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_12",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_13",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_14",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_15",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_16",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_17",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_18",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_20",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_21",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_22",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_23",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_23",
+      "b": "au_24",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_23",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_24",
+      "b": "au_25",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_23",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_24",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_25",
+      "b": "au_26",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_23",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_24",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_25",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_26",
+      "b": "au_27",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_23",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_24",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_25",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_26",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_27",
+      "b": "au_28",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_23",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_24",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_25",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_26",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_27",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_28",
+      "b": "au_29",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_01",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_02",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_03",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_04",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_05",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_06",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_08",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_09",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_10",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_11",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_12",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_13",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_14",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_15",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_16",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_17",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_18",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_20",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_21",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_22",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_23",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_24",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_25",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_26",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_27",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_28",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    },
+    {
+      "a": "au_29",
+      "b": "au_30",
+      "match": true,
+      "error": null
+    }
+  ],
+  "note": "Algorithm outputs, not independent ground truth."
+}

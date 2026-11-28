@@ -1,0 +1,7 @@
+# Tested versions (Python 3.13.7)
+numpy==2.3.2
+scipy==1.16.2
+pymatgen==2025.10.7
+# only needed for src/soap_fingerprint.py (recomputing SOAP fingerprints from structures)
+ase==3.26.0
+dscribe==2.1.2
