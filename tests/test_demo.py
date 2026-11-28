@@ -1,7 +1,9 @@
 """Reproducibility check: run the workflow on the synthetic example and compare with expected_outputs.
 
-Usage:  python tests/test_demo.py            (from the repository root)
+Usage:  python tests/test_demo.py              (from the repository root; XtalComp backend, default)
+        python tests/test_demo.py --pymatgen   (production backend, needs no compiled program)
 Exit 0 = identical entities, fusion ids, evidence labels and ineligible records.
+Both backends give the same result on the synthetic example.
 """
 import json
 import subprocess
@@ -19,17 +21,19 @@ def key(res):
 
 
 def main():
+    config = "production_run.json" if "--pymatgen" in sys.argv else "article_xtalcomp.json"
     subprocess.run([sys.executable, str(ROOT / "src" / "soap_xtal_fusion.py"),
-                    "--config", str(ROOT / "configs" / "production_run.json"),
+                    "--config", str(ROOT / "configs" / config),
                     "--input", str(ROOT / "examples" / "synthetic_example.jsonl"),
                     "--output", str(OUT)], check=True)
     got = json.loads(OUT.read_text(encoding="utf-8"))
     exp = json.loads(EXPECTED.read_text(encoding="utf-8"))
     if key(got) != key(exp):
-        print("FAIL: output differs from expected_outputs/synthetic_example.json")
+        print(f"FAIL ({config}): output differs from expected_outputs/synthetic_example.json")
         sys.exit(1)
     ev = sorted({e["evidence"] for e in got["entities"]})
-    print(f"PASS: {len(got['entities'])} entities ({', '.join(ev)}), "
+    print(f"PASS ({config}, backend={got['effective_structure_comparison']['backend']}): "
+          f"{len(got['entities'])} entities ({', '.join(ev)}), "
           f"{len(got['ineligible_records'])} ineligible, {got['structure_compare_calls']} structure calls "
           f"- identical to expected output")
 

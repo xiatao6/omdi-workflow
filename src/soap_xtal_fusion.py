@@ -14,7 +14,7 @@ Layer 1 - SOAP screening (per record pair, greedy complete-link inside each buck
   energy gate : skipped if either record is in an exempt category, otherwise both need
                 energy/natoms and |dE/atom| < energy_per_atom_tol
   fingerprint : tolerance -> max(n)/min(n) - 1 <= tau_g AND cos >= tau_c ; exact -> identical vectors
-Layer 2 - structure confirmation (pymatgen StructureMatcher)
+Layer 2 - structure confirmation (XtalComp by default; pymatgen StructureMatcher optional)
   identical fingerprints in a cluster -> accepted without structure comparison
   < 2 parsable structures             -> kept only if all fingerprints are identical
   size <= star_threshold              -> greedy complete-link on structure matches
@@ -31,7 +31,9 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
+import subprocess
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -342,16 +344,73 @@ def structure_from_raw(raw: Any):
     return Structure(lattice, species, coords, coords_are_cartesian=cart)
 
 
-class StructureBackend:
-    """XtalComp3._pymatgen_match: ltol = stol = cart_tol, angle_tol >= 1 degree."""
+def default_xtalcomp_cli() -> Path | None:
+    """XTALCOMP_CLI, then native/xtalcomp/build/ next to src/ (built by native/xtalcomp/build.py)."""
+    env = os.environ.get("XTALCOMP_CLI")
+    if env:
+        return Path(env)
+    here = Path(__file__).resolve().parent
+    for base in (here.parent, here):
+        for name in ("xtalcomp_cli.exe", "xtalcomp_cli"):
+            p = base / "native" / "xtalcomp" / "build" / name
+            if p.is_file():
+                return p
+    return None
 
-    def __init__(self, cart_tol: float, angle_tol: float, primitive: bool, scale: bool):
-        from pymatgen.analysis.structure_matcher import StructureMatcher
-        self.matcher = StructureMatcher(ltol=cart_tol, stol=cart_tol, angle_tol=max(angle_tol, 1.0),
-                                        primitive_cell=primitive, scale=scale)
+
+def xtalcomp_payload(s) -> dict:
+    """XtalComp3.structure_to_xtalcomp_payload: lattice rows, atomic numbers, fractional coords."""
+    return {"cell": np.asarray(s.lattice.matrix, dtype=float).tolist(),
+            "types": [int(site.specie.Z) for site in s],
+            "frac_coords": np.asarray(s.frac_coords, dtype=float).tolist()}
+
+
+class StructureBackend:
+    """Pairwise structure comparison, as in XtalComp3.structures_match.
+
+    xtalcomp : XtalComp::compare (Lonie & Zurek 2012) through the JSON command-line wrapper;
+               cart_tol is a Cartesian tolerance in Angstrom, angle_tol in degrees,
+               reduce_to_primitive as configured (scaling does not apply).
+    pymatgen : StructureMatcher with ltol = stol = cart_tol, angle_tol >= 1 degree.
+    A comparison error counts as "not matched" in both backends (production rule).
+    """
+
+    def __init__(self, backend: str, cart_tol: float, angle_tol: float, primitive: bool, scale: bool,
+                 cli: Path | None = None, timeout: float = 120.0):
+        self.backend, self.cart_tol, self.angle_tol, self.primitive = backend, cart_tol, angle_tol, primitive
+        self.scale = scale
+        self.timeout = timeout
+        if backend == "xtalcomp":
+            self.cli = Path(cli) if cli else default_xtalcomp_cli()
+            if not self.cli or not self.cli.is_file():
+                raise SystemExit("xtalcomp_cli not found: run `python native/xtalcomp/build.py`, set XTALCOMP_CLI, "
+                                 "or pass --xtalcomp-cli")
+        elif backend == "pymatgen":
+            from pymatgen.analysis.structure_matcher import StructureMatcher
+            self.matcher = StructureMatcher(ltol=cart_tol, stol=cart_tol, angle_tol=max(angle_tol, 1.0),
+                                            primitive_cell=primitive, scale=scale)
+        else:
+            raise SystemExit(f"unknown structure backend {backend!r}")
         self.cache: dict[tuple[str, str], bool] = {}
         self.calls = 0
         self.log: list[dict] = []
+
+    def effective(self) -> dict:
+        if self.backend == "xtalcomp":
+            return {"backend": "xtalcomp", "cart_tol_angstrom": self.cart_tol, "angle_tol_degree": self.angle_tol,
+                    "reduce_to_primitive": self.primitive}
+        return {"backend": "pymatgen", "ltol": self.cart_tol, "stol": self.cart_tol,
+                "angle_tol": max(self.angle_tol, 1.0), "primitive_cell": self.primitive,
+                "scale": self.scale}
+
+    def _xtalcomp(self, s1, s2) -> bool:
+        req = {"cart_tol": self.cart_tol, "angle_tol": self.angle_tol, "reduce_to_primitive": self.primitive,
+               "structure1": xtalcomp_payload(s1), "structure2": xtalcomp_payload(s2)}
+        proc = subprocess.run([str(self.cli)], input=json.dumps(req), capture_output=True, text=True,
+                              timeout=self.timeout, check=False)
+        if proc.returncode != 0:
+            raise RuntimeError((proc.stderr or proc.stdout).strip() or f"exit code {proc.returncode}")
+        return bool(json.loads(proc.stdout)["match"])
 
     def match(self, ua: str, ub: str, structs: dict) -> bool:
         if ua == ub:
@@ -361,7 +420,8 @@ class StructureBackend:
             self.calls += 1
             err = None
             try:
-                ok = bool(self.matcher.fit(structs[key[0]], structs[key[1]]))
+                s1, s2 = structs[key[0]], structs[key[1]]
+                ok = self._xtalcomp(s1, s2) if self.backend == "xtalcomp" else bool(self.matcher.fit(s1, s2))
             except Exception as exc:  # production: a comparison error counts as "not matched"
                 ok, err = False, f"{type(exc).__name__}: {exc}"
             self.cache[key] = ok
@@ -442,7 +502,8 @@ def run(a: argparse.Namespace) -> dict[str, Any]:
     cart_tol = 0.01 if a.cluster_mode else a.cart_tol
     primitive = not a.no_reduce_primitive and not a.cluster_mode
     scale = not a.no_scale and not a.cluster_mode
-    be = StructureBackend(cart_tol, a.angle_tol, primitive, scale)
+    be = None if a.no_xtalcomp else StructureBackend(a.xtal_backend, cart_tol, a.angle_tol, primitive, scale,
+                                                     a.xtalcomp_cli)
 
     structs, struct_status = {}, {}
     need = [c for c in clusters if not (a.xtal_skip_exact_fp and same_fingerprint(recs, c))]
@@ -481,13 +542,12 @@ def run(a: argparse.Namespace) -> dict[str, Any]:
     return {
         "version": __version__,
         "config": {k: (Path(v).name if isinstance(v, Path) else v) for k, v in vars(a).items()},
-        "effective_structure_matcher": {"ltol": cart_tol, "stol": cart_tol, "angle_tol": max(a.angle_tol, 1.0),
-                                        "primitive_cell": primitive, "scale": scale},
+        "effective_structure_comparison": be.effective() if be else None,
         "input_records": len(rows), "eligible_records": len(recs), "ineligible_records": ineligible,
         "soap_clusters": soap_out, "entities": entities,
         "unfused_records": sorted(r.uid for r in recs if r.uid not in fused),
         "structure_status": struct_status,
-        "structure_compare_calls": be.calls, "structure_comparisons": be.log,
+        "structure_compare_calls": be.calls if be else 0, "structure_comparisons": be.log if be else [],
         "note": "Algorithm outputs, not independent ground truth.",
     }
 
@@ -498,16 +558,19 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--config", type=Path, help="JSON file of parameter values (see configs/)")
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
-    # names and defaults follow fusion_mat_soap_xtalcomp7.py
-    p.add_argument("--threshold", type=float, default=0.9999, help="SOAP cosine threshold tau_c")
-    p.add_argument("--norm-gap-tol", type=float, default=0.15, help="relative norm-gap threshold tau_g")
+    # names follow fusion_mat_soap_xtalcomp7.py; tau_c / tau_g default to the values of the production run
+    # (the production script's built-in defaults 0.9999 / 0.15 are in configs/script_defaults.json)
+    p.add_argument("--threshold", type=float, default=0.99999, help="SOAP cosine threshold tau_c")
+    p.add_argument("--norm-gap-tol", type=float, default=0.015, help="relative norm-gap threshold tau_g")
     p.add_argument("--energy-per-atom-tol", type=float, default=0.1, help="eV/atom")
     p.add_argument("--energy-exempt-category-labels", default=DEFAULT_ENERGY_EXEMPT)
     p.add_argument("--fuzzy-soap-allow-category-labels", default=DEFAULT_FUZZY_ALLOW)
     p.add_argument("--no-xtalcomp", action="store_true", help="SOAP layer only")
     p.add_argument("--xtal-skip-exact-fp", action=argparse.BooleanOptionalAction, default=True)
-    p.add_argument("--xtal-backend", choices=("pymatgen",), default="pymatgen",
-                   help="only pymatgen StructureMatcher is included (the backend used in production)")
+    p.add_argument("--xtal-backend", choices=("xtalcomp", "pymatgen"), default="xtalcomp",
+                   help="xtalcomp = XtalComp (as described in the article); pymatgen = StructureMatcher")
+    p.add_argument("--xtalcomp-cli", type=Path, default=None,
+                   help="path to xtalcomp_cli (default: $XTALCOMP_CLI or native/xtalcomp/build/)")
     p.add_argument("--cart-tol", type=float, default=0.05)
     p.add_argument("--angle-tol", type=float, default=5.0)
     p.add_argument("--cluster-mode", action="store_true", help="cart_tol=0.01, no scaling, no primitive reduction")

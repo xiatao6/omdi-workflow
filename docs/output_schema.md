@@ -4,7 +4,7 @@
 |---|---|
 | version | code version |
 | config | every parameter value used (input/output reduced to file names) |
-| effective_structure_matcher | StructureMatcher arguments actually used: ltol, stol, angle_tol, primitive_cell, scale |
+| effective_structure_comparison | backend and tolerances actually used. xtalcomp: cart_tol_angstrom, angle_tol_degree, reduce_to_primitive; pymatgen: ltol, stol, angle_tol, primitive_cell, scale |
 | input_records / eligible_records | number of input lines / records that passed eligibility |
 | ineligible_records | `[{sample_id, reason}]` |
 | soap_clusters | Layer-1 clusters: `[{soap_fusion_id, members}]` |

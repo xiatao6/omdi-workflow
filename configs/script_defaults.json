@@ -1,5 +1,5 @@
 {
-  "_description": "Built-in defaults of fusion_mat_soap_xtalcomp7.py (the values quoted in the submitted manuscript). NOT the configuration of the production run; see production_run.json.",
+  "_description": "Built-in defaults of fusion_mat_soap_xtalcomp7.py (tau_c = 0.9999, tau_g = 0.15; the values printed in the first submission). NOT used for any reported result. Kept because dataset scenarios S4 and S5 were selected with these thresholds and show their designed decision paths only under them.",
   "threshold": 0.9999,
   "norm_gap_tol": 0.15,
   "energy_per_atom_tol": 0.1,

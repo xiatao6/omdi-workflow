@@ -1,5 +1,5 @@
 {
-  "_description": "Decision parameters of the production fusion runs of fusion_mat_soap_xtalcomp7.py (full run and the separate Ru run used identical values: --energy-per-atom-tol 0.1 --threshold 0.99999 --norm-gap-tol 0.015 --cluster-mode; all others at script defaults). Use this file to reproduce the released v7_fusion_id groups.",
+  "_description": "Exact configuration of the production fusion runs of fusion_mat_soap_xtalcomp7.py (full run and the separate Ru run: --energy-per-atom-tol 0.1 --threshold 0.99999 --norm-gap-tol 0.015 --cluster-mode; structure backend = pymatgen StructureMatcher, the script default). Same SOAP thresholds as article_xtalcomp.json; only the structure backend differs. Use this file to reproduce the released v7_fusion_id groups.",
   "threshold": 0.99999,
   "norm_gap_tol": 0.015,
   "energy_per_atom_tol": 0.1,

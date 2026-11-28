@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "config": {
-    "config": "production_run.json",
+    "config": "article_xtalcomp.json",
     "input": "synthetic_example.jsonl",
     "output": "synthetic_example.json",
     "threshold": 0.99999,
@@ -11,10 +11,11 @@
     "fuzzy_soap_allow_category_labels": "dwd_physical_surface,dwd_crystal,dwd_condensed_state,dwd_mp_material",
     "no_xtalcomp": false,
     "xtal_skip_exact_fp": true,
-    "xtal_backend": "pymatgen",
+    "xtal_backend": "xtalcomp",
+    "xtalcomp_cli": null,
     "cart_tol": 0.05,
     "angle_tol": 5.0,
-    "cluster_mode": true,
+    "cluster_mode": false,
     "no_reduce_primitive": false,
     "no_scale": false,
     "xtal_star_threshold": 30,
@@ -22,12 +23,11 @@
     "pairwise_refine_max_n": 48,
     "strict_fingerprint": true
   },
-  "effective_structure_matcher": {
-    "ltol": 0.01,
-    "stol": 0.01,
-    "angle_tol": 5.0,
-    "primitive_cell": false,
-    "scale": false
+  "effective_structure_comparison": {
+    "backend": "xtalcomp",
+    "cart_tol_angstrom": 0.05,
+    "angle_tol_degree": 5.0,
+    "reduce_to_primitive": true
   },
   "input_records": 42,
   "eligible_records": 40,

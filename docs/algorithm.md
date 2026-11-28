@@ -19,7 +19,7 @@ Structures without a valid lattice are centred in 10 Å of vacuum. Fingerprints 
 - cos(a,b) = **v**ₐ·**v**_b / (nₐ n_b).
 - gap(a,b) = max(nₐ,n_b) / min(nₐ,n_b) − 1.
 - eₐ = energyₐ / natomsₐ is the energy per atom.
-- M(a,b) ∈ {true, false} is the result of pymatgen `StructureMatcher.fit`. A comparison error counts as false.
+- M(a,b) ∈ {true, false} is the result of the structure comparison: `XtalComp::compare` (default) or pymatgen `StructureMatcher.fit`. A comparison error counts as false.
 
 ## 1. Eligibility (`row_is_eligible`)
 
@@ -78,7 +78,11 @@ For each SOAP cluster C:
    - Members whose fingerprint equals r's are attached.
 6. Only groups with at least two members are output.
 
-StructureMatcher settings (`XtalComp3._pymatgen_match`):
+Structure comparison (`XtalComp3.structures_match`):
+
+**XtalComp** (default, `configs/article_xtalcomp.json`). Each pair is sent as JSON (lattice rows, atomic numbers, fractional coordinates) to `native/xtalcomp/build/xtalcomp_cli`, which calls `XtalComp::compare(cell1, types1, frac1, cell2, types2, frac2, transform, cart_tol, angle_tol, reduce_to_primitive)`. XtalComp optionally reduces both cells to the primitive cell with spglib, Niggli-reduces them, compares lattice lengths and angles, enumerates cell transformations and origin shifts, and reports a match when every atom pairs with an atom of the same element within `cart_tol` Å. Settings: cart_tol = 0.05 Å, angle_tol = 5°, reduce_to_primitive = true.
+
+**pymatgen** (`configs/production_run.json`, the production backend):
 
 - `ltol = stol = cart_tol` and `angle_tol = max(angle_tol, 1°)`;
 - `primitive_cell = not (no_reduce_primitive or cluster_mode)`;

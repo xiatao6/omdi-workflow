@@ -2,6 +2,9 @@
 numpy==2.3.2
 scipy==1.16.2
 pymatgen==2025.10.7
+# XtalComp backend: spglib wheel (headers + library) and a C++ compiler; see native/xtalcomp/build.py
+spglib==2.6.0
+ziglang==0.17.1
 # only needed for src/soap_fingerprint.py (recomputing SOAP fingerprints from structures)
 ase==3.26.0
 dscribe==2.1.2

@@ -1,0 +1,17 @@
+{
+  "_description": "Default configuration of the released workflow, as described in the article: production SOAP thresholds (tau_c = 0.99999, tau_g = 0.015, delta_E = 0.1 eV/atom) with XtalComp structure verification (Cartesian tolerance 0.05 A, angle tolerance 5 degrees, Niggli/primitive reduction on). XtalComp is stricter than the pymatgen backend of the production run on strained lattices; use production_run.json to reproduce the released v7_fusion_id groups.",
+  "threshold": 0.99999,
+  "norm_gap_tol": 0.015,
+  "energy_per_atom_tol": 0.1,
+  "energy_exempt_category_labels": "dwd_crystal,dwd_mof_lm,dwd_condensed_state",
+  "fuzzy_soap_allow_category_labels": "dwd_physical_surface,dwd_crystal,dwd_condensed_state,dwd_mp_material",
+  "xtal_skip_exact_fp": true,
+  "xtal_backend": "xtalcomp",
+  "cluster_mode": false,
+  "cart_tol": 0.05,
+  "angle_tol": 5.0,
+  "no_reduce_primitive": false,
+  "xtal_star_threshold": 30,
+  "pairwise_refine": true,
+  "pairwise_refine_max_n": 48
+}
